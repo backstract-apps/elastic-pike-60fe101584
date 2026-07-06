@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: elastic-pike-60fe101584-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-859f7b-coll-d2cd55d5034d411aa7f8880d7a552c0e/ # e.g. /infallible-naveen-... elastic-pike-60fe101584/
+  scaleTargetRef:
+    name: elastic-pike-60fe101584-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: elastic-pike-60fe101584-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
